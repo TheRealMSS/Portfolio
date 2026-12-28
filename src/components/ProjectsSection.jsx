@@ -1,24 +1,31 @@
-import { ArrowRight, ExternalLink } from "lucide-react";
+import { ArrowRight, Bus, ExternalLink, GraduationCap, Languages, Lock } from "lucide-react";
 import { SiGithub } from "@icons-pack/react-simple-icons";
 
 const projects = [
   {
     title: "School Activities",
+    kind: "Web app for a school",
+    icon: GraduationCap,
     description:
-      "Staff dashboard and parent progress pages built for Maria Montessori School, Kumasi. Private, because it holds children's data; walkthrough on request.",
+      "Staff dashboard and parent progress pages for Maria Montessori School, Kumasi.",
     tags: ["React", "TypeScript", "Firebase", "Cloudflare Workers"],
+    privateNote: "Private · walkthrough on request",
   },
   {
-    title: "DASH bus booking",
+    title: "DASH",
+    kind: "Bus booking platform",
+    icon: Bus,
     description:
-      "Bus booking for Ghana with seat selection, QR tickets and Mobile Money or card payment in test mode.",
+      "Seat selection, QR tickets and Mobile Money or card payment in test mode, for Ghana.",
     tags: ["React", "Express", "MySQL", "Redis"],
     demoUrl: "https://rideshare-bus-app.vercel.app",
   },
   {
     title: "Lexi",
+    kind: "Mac app",
+    icon: Languages,
     description:
-      "A Mac app that turns podcasts, videos and articles into French and Mandarin flashcards.",
+      "Turns podcasts, videos and articles into French and Mandarin flashcards.",
     tags: ["Tauri", "TypeScript", "Cloudflare Workers"],
     githubUrl: "https://github.com/TheRealMSS/lexi",
   },
@@ -42,42 +49,52 @@ export const ProjectsSection = () => {
           Software I have built recently.
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project, key) => (
-            <div
-              key={key}
-              className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 text-left">
+          {projects.map(({ icon: Icon, ...project }) => (
+            <article
+              key={project.title}
+              className="flex flex-col bg-card border rounded-xl p-6 shadow-xs transition duration-300 hover:-translate-y-1 hover:border-primary/60"
             >
-              <div className="p-6">
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-2 py-1 text-xs font-medium border rounded-full bg-secondary text-secondary-foreground"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-
-                <h3 className="text-xl font-semibold mb-1"> {project.title}</h3>
-                <p className="text-muted-foreground text-sm mb-4">
-                  {project.description}
-                </p>
-                <div className="flex justify-center gap-3">
-                  {project.demoUrl && (
-                    <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`} className="text-foreground/80 hover:text-primary transition-colors duration-300">
-                      <ExternalLink size={20} />
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} code`} className="text-foreground/80 hover:text-primary transition-colors duration-300">
-                      <SiGithub size={20} />
-                    </a>
-                  )}
+              <div className="flex items-center gap-3 mb-4">
+                <span className="grid place-items-center size-11 shrink-0 rounded-lg bg-primary/10 text-primary">
+                  <Icon size={22} aria-hidden="true" />
+                </span>
+                <div>
+                  <h3 className="text-lg font-semibold leading-tight">{project.title}</h3>
+                  <p className="text-sm text-foreground/60">{project.kind}</p>
                 </div>
               </div>
-            </div>
+
+              <p className="text-sm leading-relaxed text-foreground/80 mb-5">
+                {project.description}
+              </p>
+
+              <ul className="mt-auto flex flex-wrap content-start gap-2 min-h-16 mb-5">
+                {project.tags.map((tag) => (
+                  <li key={tag} className="h-7 px-2.5 text-xs font-medium leading-7 rounded-md bg-primary/10">
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+
+              <div className="flex items-center border-t pt-4 text-sm">
+                {project.demoUrl && (
+                  <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
+                    <ExternalLink size={16} aria-hidden="true" /> Live demo
+                  </a>
+                )}
+                {project.githubUrl && (
+                  <a href={project.githubUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
+                    <SiGithub size={16} aria-hidden="true" /> Source code
+                  </a>
+                )}
+                {project.privateNote && (
+                  <span className="inline-flex items-center gap-2 text-foreground/60">
+                    <Lock size={16} aria-hidden="true" /> {project.privateNote}
+                  </span>
+                )}
+              </div>
+            </article>
           ))}
         </div>
 
