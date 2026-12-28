@@ -74,8 +74,8 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-400">Phone</p>
-                  <a href="tel:+233596527234" className="hover:text-green-400 transition-colors">
-                    +233 59 652 7234
+                  <a href="tel:+233507970578" className="hover:text-green-400 transition-colors">
+                    +233 50 797 0578
                   </a>
                 </div>
               </div>
