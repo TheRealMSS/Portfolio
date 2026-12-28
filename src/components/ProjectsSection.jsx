@@ -9,7 +9,9 @@ const projects = [
     description:
       "Staff dashboard and parent progress pages for Maria Montessori School, Kumasi.",
     tags: ["React", "TypeScript", "Firebase", "Cloudflare Workers"],
-    privateNote: "Private · walkthrough on request",
+    privateNote: "Private app",
+    demoUrl: "/school-sign-in.jpg",
+    demoLabel: "Sign-in screen",
   },
   {
     title: "DASH",
@@ -19,7 +21,7 @@ const projects = [
       "Seat selection, QR tickets and Mobile Money or card payment in test mode, for Ghana.",
     tags: ["React", "Express", "MySQL", "Redis"],
     demoUrl: "/dash-demo.mp4",
-        demoLabel: "Watch demo",
+    demoLabel: "Watch demo",
   },
   {
     title: "Lexi",
@@ -78,7 +80,7 @@ export const ProjectsSection = () => {
                 ))}
               </ul>
 
-              <div className="flex items-center border-t pt-4 text-sm">
+              <div className="flex items-center justify-between gap-3 border-t pt-4 text-sm">
                 {project.demoUrl && (
                   <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
                     <ExternalLink size={16} aria-hidden="true" /> {project.demoLabel ?? "Live demo"}
