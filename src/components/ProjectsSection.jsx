@@ -18,7 +18,8 @@ const projects = [
     description:
       "Seat selection, QR tickets and Mobile Money or card payment in test mode, for Ghana.",
     tags: ["React", "Express", "MySQL", "Redis"],
-    demoUrl: "https://rideshare-bus-app.vercel.app",
+    demoUrl: "/dash-demo.mp4",
+        demoLabel: "Watch demo",
   },
   {
     title: "Lexi",
@@ -80,7 +81,7 @@ export const ProjectsSection = () => {
               <div className="flex items-center border-t pt-4 text-sm">
                 {project.demoUrl && (
                   <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 font-medium text-primary hover:underline">
-                    <ExternalLink size={16} aria-hidden="true" /> Live demo
+                    <ExternalLink size={16} aria-hidden="true" /> {project.demoLabel ?? "Live demo"}
                   </a>
                 )}
                 {project.githubUrl && (
