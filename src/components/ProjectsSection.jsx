@@ -20,6 +20,7 @@ const projects = [
     description:
       "A Mac app that turns podcasts, videos and articles into French and Mandarin flashcards.",
     tags: ["Tauri", "TypeScript", "Cloudflare Workers"],
+    githubUrl: "https://github.com/TheRealMSS/lexi",
   },
 ];
 
