@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
-import { FaInstagram, FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa6';
+import { FaInstagram, FaGithub, FaWhatsapp } from 'react-icons/fa6';
 import emailjs from '@emailjs/browser';
 
 // Fill these in with your own EmailJS values (see EmailJS dashboard)
@@ -62,7 +62,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-400">Email</p>
-                  <a href="mailto:your.email@example.com" className="hover:text-blue-400 transition-colors">
+                  <a href="mailto:therealmss@proton.me" className="hover:text-blue-400 transition-colors">
                     therealmss@proton.me
                   </a>
                 </div>
@@ -74,8 +74,8 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <p className="text-sm text-slate-400">Phone</p>
-                  <a href="tel:+233206314589" className="hover:text-green-400 transition-colors">
-                    +233 (20) 631 4589
+                  <a href="tel:+233596527234" className="hover:text-green-400 transition-colors">
+                    +233 59 652 7234
                   </a>
                 </div>
               </div>
@@ -113,16 +113,6 @@ export default function ContactSection() {
                   aria-label="GitHub"
                 >
                   <FaGithub className="w-6 h-6" />
-                </a>
-
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 bg-slate-800 rounded-lg hover:bg-blue-600 hover:text-white transition-all text-blue-400"
-                  aria-label="LinkedIn"
-                >
-                  <FaLinkedin className="w-6 h-6" />
                 </a>
               </div>
             </div>

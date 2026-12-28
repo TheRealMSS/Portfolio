@@ -3,44 +3,29 @@ import { SiGithub } from "@icons-pack/react-simple-icons";
 
 const projects = [
   {
-    id: 1,
-    title: "Interactive Weather App",
-    description: "A user-friendly weather app using React, Tailwind and Open Meteo API.",
-    image: "/projects/map-preview.png",
-    tags: ["React", "TailwindCSS"],
-    demoUrl: "https://weather-app-mase4.vercel.app/",
-    githubUrl: "https://github.com/TheRealMSS/WeatherApp",
+    title: "School Activities",
+    description:
+      "Staff dashboard and parent progress pages built for Maria Montessori School, Kumasi. Private, because it holds children's data; walkthrough on request.",
+    tags: ["React", "TypeScript", "Firebase", "Cloudflare Workers"],
   },
   {
-    id: 2,
-    title: "Weather Popup Extension",
+    title: "DASH bus booking",
     description:
-      "A Plasmo-powered browser extension that shows live weather for your city right from the toolbar — no tab required.",
-    image: "/projects/plasmo.png",
-    tags: ["TypeScript", "D3.js", "Next.js"],
-    demoUrl: "https://drive.google.com/file/d/1LIhssA0rSiAkOmaXxLmc52PS588Iy2Bg/view?usp=sharing",
-    githubUrl: "https://github.com/TheRealMSS/Weather-Extension",
+      "Bus booking for Ghana with seat selection, QR tickets and Mobile Money or card payment in test mode.",
+    tags: ["React", "Express", "MySQL", "Redis"],
+    demoUrl: "https://rideshare-bus-app.vercel.app",
   },
   {
-    id: 3,
-    title: "Calculator App",
+    title: "Lexi",
     description:
-      "A modern, responsive calculator app built with clean React and TailwindCSS.",
-    image: "/projects/calculator.png",
-    tags: ["React", "Node.js", "TailwindCSS"],
-    demoUrl: "https://react-calculator-ten-umber.vercel.app/",
-    githubUrl: "https://github.com/TheRealMSS/React-Calculator",
+      "A Mac app that turns podcasts, videos and articles into French and Mandarin flashcards.",
+    tags: ["Tauri", "TypeScript", "Cloudflare Workers"],
   },
-{
-    id: 4,
-    title: "Habit Tracker (In Progress)", 
-    description:
-      "This habit tracker lets you add, delete, and track your daily habits by recording the number of days per week you complete them.",
-    image: "/projects/habits.png",
-    tags: ["React", "TailwindCSS"],
-    demoUrl: "https://habit-tracker-mase4.vercel.app/",
-    githubUrl: "https://github.com/TheRealMSS/Habit-Tracker",
-  },
+];
+
+const earlier = [
+  { title: "Interactive weather map", url: "https://github.com/TheRealMSS/WeatherApp" },
+  { title: "Weather browser extension", url: "https://github.com/TheRealMSS/Weather-Extension" },
 ];
 
 export const ProjectsSection = () => {
@@ -53,8 +38,7 @@ export const ProjectsSection = () => {
         </h2>
 
         <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Here are some of my recent projects. Each project was carefully
-          crafted with attention to detail, performance, and user experience.
+          Software I have built recently.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -63,14 +47,6 @@ export const ProjectsSection = () => {
               key={key}
               className="group bg-card rounded-lg overflow-hidden shadow-xs card-hover"
             >
-              <div className="h-48 overflow-hidden">
-                <img
-                  src={project.image}
-                  alt={project.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-              </div>
-
               <div className="p-6">
                 <div className="flex flex-wrap gap-2 mb-4">
                   {project.tags.map((tag) => (
@@ -87,28 +63,31 @@ export const ProjectsSection = () => {
                 <p className="text-muted-foreground text-sm mb-4">
                   {project.description}
                 </p>
-                <div className="flex justify-between items-center">
-                  <div className="flex space-x-3">
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
+                <div className="flex justify-center gap-3">
+                  {project.demoUrl && (
+                    <a href={project.demoUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} live demo`} className="text-foreground/80 hover:text-primary transition-colors duration-300">
                       <ExternalLink size={20} />
                     </a>
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      className="text-foreground/80 hover:text-primary transition-colors duration-300"
-                    >
+                  )}
+                  {project.githubUrl && (
+                    <a href={project.githubUrl} target="_blank" rel="noreferrer" aria-label={`${project.title} code`} className="text-foreground/80 hover:text-primary transition-colors duration-300">
                       <SiGithub size={20} />
                     </a>
-                  </div>
+                  )}
                 </div>
               </div>
             </div>
           ))}
         </div>
+
+        <p className="text-center text-sm text-muted-foreground mt-10">
+          Earlier work:{" "}
+          {earlier.map((item) => (
+            <a key={item.url} href={item.url} target="_blank" rel="noreferrer" className="underline hover:text-primary mx-2">
+              {item.title}
+            </a>
+          ))}
+        </p>
 
         <div className="text-center mt-12">
           <a
